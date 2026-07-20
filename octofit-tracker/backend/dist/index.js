@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
+const database_1 = require("./config/database");
 const api_1 = __importDefault(require("./routes/api"));
 const app = (0, express_1.default)();
 const port = 8000;
@@ -16,8 +17,15 @@ app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', baseUrl });
 });
 app.use('/api', api_1.default);
-app.listen(port, () => {
-    console.log(`Backend listening on port ${port}`);
-    console.log(`API base URL: ${baseUrl}`);
+async function startServer() {
+    await (0, database_1.connectToDatabase)();
+    app.listen(port, () => {
+        console.log(`Backend listening on port ${port}`);
+        console.log(`API base URL: ${baseUrl}`);
+    });
+}
+startServer().catch((error) => {
+    console.error('Failed to start server:', error);
+    process.exit(1);
 });
 exports.default = app;
