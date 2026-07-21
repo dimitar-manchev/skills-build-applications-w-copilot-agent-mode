@@ -6,7 +6,9 @@ export function buildApiUrl(resource) {
     return apiPath;
   }
 
-  const codespaceName = import.meta.env.VITE_CODESPACE_NAME;
+  const codespaceMatch = hostname.match(/^([a-z0-9-]+)-(?:5173|8000)\.app\.github\.dev$/i);
+  const codespaceName = import.meta.env.VITE_CODESPACE_NAME || codespaceMatch?.[1] || '';
+
   if (codespaceName && hostname.includes('app.github.dev')) {
     return `https://${codespaceName}-8000.app.github.dev/api/${resource}`;
   }
