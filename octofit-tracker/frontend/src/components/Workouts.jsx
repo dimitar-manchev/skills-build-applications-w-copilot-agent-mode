@@ -5,11 +5,12 @@ export default function Workouts() {
   const [workouts, setWorkouts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const codespaceApiUrl = `https://${import.meta.env.VITE_CODESPACE_NAME || 'your-codespace'}-8000.app.github.dev/api/workouts`;
 
   useEffect(() => {
     async function loadWorkouts() {
       try {
-        const response = await fetch(buildApiUrl('workouts'));
+        const response = await fetch(buildApiUrl('workouts') || codespaceApiUrl);
         const payload = await response.json();
         const items = Array.isArray(payload) ? payload : payload.items || [];
         setWorkouts(items);

@@ -5,11 +5,12 @@ export default function Activities() {
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const codespaceApiUrl = `https://${import.meta.env.VITE_CODESPACE_NAME || 'your-codespace'}-8000.app.github.dev/api/activities`;
 
   useEffect(() => {
     async function loadActivities() {
       try {
-        const response = await fetch(buildApiUrl('activities'));
+        const response = await fetch(buildApiUrl('activities') || codespaceApiUrl);
         const payload = await response.json();
         const items = Array.isArray(payload) ? payload : payload.items || [];
         setActivities(items);

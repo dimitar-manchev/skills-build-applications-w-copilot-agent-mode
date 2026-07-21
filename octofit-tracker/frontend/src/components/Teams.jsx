@@ -5,11 +5,12 @@ export default function Teams() {
   const [teams, setTeams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const codespaceApiUrl = `https://${import.meta.env.VITE_CODESPACE_NAME || 'your-codespace'}-8000.app.github.dev/api/teams`;
 
   useEffect(() => {
     async function loadTeams() {
       try {
-        const response = await fetch(buildApiUrl('teams'));
+        const response = await fetch(buildApiUrl('teams') || codespaceApiUrl);
         const payload = await response.json();
         const items = Array.isArray(payload) ? payload : payload.items || [];
         setTeams(items);

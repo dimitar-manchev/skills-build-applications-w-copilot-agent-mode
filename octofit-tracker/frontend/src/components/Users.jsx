@@ -5,11 +5,12 @@ export default function Users() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const codespaceApiUrl = `https://${import.meta.env.VITE_CODESPACE_NAME || 'your-codespace'}-8000.app.github.dev/api/users`;
 
   useEffect(() => {
     async function loadUsers() {
       try {
-        const response = await fetch(buildApiUrl('users'));
+        const response = await fetch(buildApiUrl('users') || codespaceApiUrl);
         const payload = await response.json();
         const items = Array.isArray(payload) ? payload : payload.items || [];
         setUsers(items);
